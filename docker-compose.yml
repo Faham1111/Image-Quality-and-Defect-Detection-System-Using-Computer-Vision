@@ -1,0 +1,39 @@
+services:
+  backend:
+    build: ./backend
+    container_name: imagequality-backend
+    ports:
+      - "8000:8000"
+    environment:
+      # Swap for a PostgreSQL URL to use Postgres instead of SQLite, e.g.:
+      # DATABASE_URL: postgresql://user:pass@db:5432/imagequality
+      DATABASE_URL: sqlite:////app/data/imagequality.db
+      CORS_ORIGINS: "*"
+    volumes:
+      - backend_data:/app/data
+      - backend_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: imagequality-frontend
+    ports:
+      - "3000:80"
+    environment:
+      # Browser-facing URL for the backend API. Since the browser (not the
+      # frontend container) makes the request, this must be reachable from
+      # the host/user's machine -- not the internal Docker network name.
+      API_URL: "http://localhost:8000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+  backend_uploads:

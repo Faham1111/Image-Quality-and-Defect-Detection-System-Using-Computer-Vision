@@ -1,0 +1,165 @@
+{
+  "n_samples": 1800,
+  "n_train": 1440,
+  "n_test": 360,
+  "training_seconds": 22.4,
+  "issue_classifier": {
+    "f1_macro": 0.8673,
+    "per_label_report": {
+      "blur": {
+        "precision": 0.9629629629629629,
+        "recall": 0.7536231884057971,
+        "f1-score": 0.8455284552845529,
+        "support": 69.0
+      },
+      "underexposure": {
+        "precision": 0.9866666666666667,
+        "recall": 0.9866666666666667,
+        "f1-score": 0.9866666666666667,
+        "support": 75.0
+      },
+      "overexposure": {
+        "precision": 1.0,
+        "recall": 0.9692307692307692,
+        "f1-score": 0.984375,
+        "support": 65.0
+      },
+      "noise": {
+        "precision": 1.0,
+        "recall": 0.9104477611940298,
+        "f1-score": 0.953125,
+        "support": 67.0
+      },
+      "corruption": {
+        "precision": 0.8363636363636363,
+        "recall": 0.647887323943662,
+        "f1-score": 0.7301587301587301,
+        "support": 71.0
+      },
+      "defect": {
+        "precision": 0.76,
+        "recall": 0.6551724137931034,
+        "f1-score": 0.7037037037037037,
+        "support": 58.0
+      },
+      "micro avg": {
+        "precision": 0.9329608938547486,
+        "recall": 0.8246913580246914,
+        "f1-score": 0.8754914809960681,
+        "support": 405.0
+      },
+      "macro avg": {
+        "precision": 0.9243322109988776,
+        "recall": 0.8205046872056713,
+        "f1-score": 0.8672595926356088,
+        "support": 405.0
+      },
+      "weighted avg": {
+        "precision": 0.9281636114228706,
+        "recall": 0.8246913580246914,
+        "f1-score": 0.8712130816560959,
+        "support": 405.0
+      },
+      "samples avg": {
+        "precision": 0.6291666666666667,
+        "recall": 0.5773148148148147,
+        "f1-score": 0.591574074074074,
+        "support": 405.0
+      }
+    },
+    "per_label_confusion_matrix": {
+      "blur": [
+        [
+          289,
+          2
+        ],
+        [
+          17,
+          52
+        ]
+      ],
+      "underexposure": [
+        [
+          284,
+          1
+        ],
+        [
+          1,
+          74
+        ]
+      ],
+      "overexposure": [
+        [
+          295,
+          0
+        ],
+        [
+          2,
+          63
+        ]
+      ],
+      "noise": [
+        [
+          293,
+          0
+        ],
+        [
+          6,
+          61
+        ]
+      ],
+      "corruption": [
+        [
+          280,
+          9
+        ],
+        [
+          25,
+          46
+        ]
+      ],
+      "defect": [
+        [
+          290,
+          12
+        ],
+        [
+          20,
+          38
+        ]
+      ]
+    }
+  },
+  "quality_regressor": {
+    "mae": 9.34,
+    "r2": 0.8284
+  },
+  "anomaly_detector": {
+    "catch_rate_on_non_clean_test_samples": 0.875,
+    "contamination": 0.05
+  },
+  "feature_names": [
+    "laplacian_var",
+    "highfreq_energy_ratio",
+    "brightness_mean",
+    "brightness_std",
+    "dark_pixel_ratio",
+    "bright_pixel_ratio",
+    "contrast",
+    "noise_std",
+    "edge_density",
+    "colorfulness",
+    "entropy",
+    "uniform_block_ratio",
+    "channel_imbalance",
+    "saturation_clip_ratio"
+  ],
+  "issue_types": [
+    "blur",
+    "underexposure",
+    "overexposure",
+    "noise",
+    "corruption",
+    "defect"
+  ]
+}

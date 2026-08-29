@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scanline &mdash; Image Quality Inspector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-name">Scanline</span>
+        <span class="brand-sub">Image Quality Inspector</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="status-dot" id="statusDot" title="checking API..."></span>
+      <span class="status-label" id="statusLabel">connecting&hellip;</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: intake -->
+    <section class="panel intake-panel">
+      <h2 class="panel-title">01 &mdash; Intake</h2>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload image for analysis">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff" hidden />
+        <div class="dropzone-inner" id="dropzoneInner">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 16V4M12 4l-4 4M12 4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="dz-title">Drop an image or click to browse</p>
+          <p class="dz-sub">JPEG · PNG · WebP · BMP · TIFF &nbsp;&middot;&nbsp; up to 15MB</p>
+        </div>
+        <img id="previewImg" class="preview-img" alt="" hidden />
+        <div class="scan-overlay" id="scanOverlay" hidden><div class="scan-line"></div></div>
+      </div>
+
+      <button class="btn-primary" id="analyzeBtn" disabled>Run Analysis</button>
+      <p class="hint" id="fileHint"></p>
+
+      <div class="samples">
+        <span class="samples-label">or try a condition:</span>
+        <div class="chip-row" id="sampleChips"></div>
+      </div>
+    </section>
+
+    <!-- CENTER: result -->
+    <section class="panel result-panel">
+      <h2 class="panel-title">02 &mdash; Assessment</h2>
+
+      <div id="emptyState" class="empty-state">
+        <p>No image analyzed yet.</p>
+        <p class="muted">Upload an image to see quality score, detected issues, and explanations.</p>
+      </div>
+
+      <div id="loadingState" class="loading-state" hidden>
+        <div class="spinner"></div>
+        <p>Extracting features and scoring&hellip;</p>
+      </div>
+
+      <div id="errorState" class="error-state" hidden></div>
+
+      <div id="resultContent" class="result-content" hidden>
+        <div class="score-row">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 120 120" class="gauge">
+              <circle cx="60" cy="60" r="50" class="gauge-track" />
+              <circle cx="60" cy="60" r="50" class="gauge-fill" id="gaugeFill" />
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-score" id="gaugeScore">--</span>
+              <span class="gauge-max">/100</span>
+            </div>
+          </div>
+          <div class="score-meta">
+            <span class="label-badge" id="labelBadge">&mdash;</span>
+            <div class="meta-line" id="metaFilename">&nbsp;</div>
+            <div class="meta-line muted" id="metaDims">&nbsp;</div>
+          </div>
+        </div>
+
+        <div class="issues-block">
+          <h3 class="block-title">Detected Issues</h3>
+          <div id="issuesList" class="issues-list"></div>
+        </div>
+
+        <div class="features-block">
+          <h3 class="block-title">Image Statistics <span class="block-sub">(explainability)</span></h3>
+          <div id="featuresGrid" class="features-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: history -->
+    <section class="panel history-panel">
+      <h2 class="panel-title">03 &mdash; History</h2>
+      <div id="historyList" class="history-list">
+        <p class="muted history-empty">No analyses yet this session.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Classical CV features &rarr; Random Forest / Gradient Boosting / Isolation Forest &nbsp;&middot;&nbsp; no external AI services</span>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

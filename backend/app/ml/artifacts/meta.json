@@ -1,0 +1,27 @@
+{
+  "feature_names": [
+    "laplacian_var",
+    "highfreq_energy_ratio",
+    "brightness_mean",
+    "brightness_std",
+    "dark_pixel_ratio",
+    "bright_pixel_ratio",
+    "contrast",
+    "noise_std",
+    "edge_density",
+    "colorfulness",
+    "entropy",
+    "uniform_block_ratio",
+    "channel_imbalance",
+    "saturation_clip_ratio"
+  ],
+  "issue_types": [
+    "blur",
+    "underexposure",
+    "overexposure",
+    "noise",
+    "corruption",
+    "defect"
+  ],
+  "trained_at": "2026-08-29 16:16:47"
+}
